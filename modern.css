@@ -34,7 +34,7 @@ html.mz-on a { color: var(--mz-green); }
 html.mz-on a:hover { color: var(--mz-green-dark); }
 
 html.mz-on ::-webkit-scrollbar { width: 10px; height: 10px; }
-html.mz-on ::-webkit-scrollbar-thumb { background: #c7d0cb; border-radius: 10px; border: 2px solid var(--mz-bg); }
+html.mz-on ::-webkit-scrollbar-thumb { background: var(--mz-field-line); border-radius: 10px; border: 2px solid var(--mz-bg); }
 html.mz-on ::-webkit-scrollbar-track { background: transparent; }
 
 /* Generic inputs */
@@ -44,7 +44,7 @@ html.mz-on select {
   border: 1px solid var(--mz-border) !important;
   border-radius: 8px !important;
   padding: 6px 10px !important;
-  background: #fff !important;
+  background: var(--mz-surface) !important;
   color: var(--mz-text) !important;
   font-size: 14px !important;
   outline: none !important;
@@ -60,7 +60,7 @@ html.mz-on select:focus {
 
 /* ---------- Top bar (policies, site map...) ---------- */
 html.mz-on body.body_verde {
-  background: var(--mz-green-dark) !important;
+  background: var(--mz-green-deep) !important;
 }
 html.mz-on .mapaweb a,
 html.mz-on .marcolineamapa a {
@@ -124,7 +124,7 @@ html.mz-on .textobuscador, html.mz-on .textobuscador2, html.mz-on .marcocentrado
   background-image: none !important;
 }
 html.mz-on body.colorfondo { overflow: hidden !important; }
-html.mz-on .imagenlogo { background: var(--mz-green-dark) !important; width: auto !important; padding: 0 0 0 4px; overflow: hidden; }
+html.mz-on .imagenlogo { background: var(--mz-green-deep) !important; width: auto !important; padding: 0 0 0 4px; overflow: hidden; }
 html.mz-on .textobuscador1 {
   background: var(--mz-green-soft) !important;
   border: 0 !important;
@@ -335,7 +335,7 @@ html.mz-on table.tablaproductos th {
   position: sticky;
   top: 0;
   z-index: 2;
-  background: #fafcfb !important;
+  background: var(--mz-row) !important;
   background-image: none !important;
   color: var(--mz-muted) !important;
   font-size: 11.5px !important;
@@ -359,7 +359,7 @@ html.mz-on table.tablaproductos td {
 }
 html.mz-on table.tablaproductos tr:last-child td { border-bottom: 0 !important; }
 html.mz-on table.tablaproductos tr:not(.tablacabecera):hover td {
-  background: #f7fbf8 !important;
+  background: var(--mz-row-hover) !important;
 }
 
 /* Product name */
@@ -497,7 +497,7 @@ html.mz-on .marcolistas {
   height: auto !important;
   max-height: 50vh;
   overflow: auto !important;
-  background: #fff !important;
+  background: var(--mz-surface) !important;
   border: 1px solid var(--mz-border) !important;
   border-radius: var(--mz-radius) !important;
 }
@@ -507,11 +507,11 @@ html.mz-on table.ticket { width: 100% !important; }
 html.mz-on table.ticket2 td {
   padding: 6px !important;
   border: 0 !important;
-  border-bottom: 1px solid #f0f3f1 !important;
+  border-bottom: 1px solid var(--mz-line-soft) !important;
   font-size: 12px !important;
   background: transparent !important;
 }
-html.mz-on table.ticket2 tr:hover td { background: #f7fbf8 !important; }
+html.mz-on table.ticket2 tr:hover td { background: var(--mz-row-hover) !important; }
 html.mz-on table.ticket2 img { opacity: .55; }
 html.mz-on table.ticket2 img:hover { opacity: 1; }
 
@@ -545,7 +545,7 @@ html.mz-on div.clsTabSelected {
 html.mz-on div.clsTab a, html.mz-on div.clsTabSelected a { color: inherit !important; text-decoration: none !important; }
 
 html.mz-on .marcoticket {
-  background: #fff !important;
+  background: var(--mz-surface) !important;
   border: 1px solid var(--mz-border) !important;
   border-radius: var(--mz-radius) !important;
   overflow: hidden;
@@ -560,7 +560,7 @@ html.mz-on #tblListas {
 html.mz-on tr.cab_ticket th,
 html.mz-on table.ticket th,
 html.mz-on #tblListas th {
-  background: #fafcfb !important;
+  background: var(--mz-row) !important;
   background-image: none !important;
   color: var(--mz-muted) !important;
   font-size: 10.5px !important;
@@ -575,12 +575,12 @@ html.mz-on table.ticket td,
 html.mz-on #tblListas td {
   background: transparent !important;
   border: 0 !important;
-  border-bottom: 1px solid #f0f3f1 !important;
+  border-bottom: 1px solid var(--mz-line-soft) !important;
   padding: 5px 4px !important;
   font-size: 11.5px !important;
   color: var(--mz-text) !important;
 }
-html.mz-on table.ticket tr:hover td { background: #f7fbf8 !important; }
+html.mz-on table.ticket tr:hover td { background: var(--mz-row-hover) !important; }
 
 /* Ticket lines with products */
 html.mz-on #tblTicket td.alto10 { vertical-align: middle !important; }
@@ -694,7 +694,7 @@ html.mz-on .cabeceramerc {
   display: flex !important;
   align-items: center;
   justify-content: space-between;
-  background: var(--mz-green-dark) !important;
+  background: var(--mz-green-deep) !important;
   background-image: none !important;
   height: auto !important;
   padding: 10px 18px !important;
@@ -767,14 +767,14 @@ html.mz-on .cuerpo.detall dd { color: var(--mz-text) !important; }
 html.mz-on .cuerpo.detall table {
   border-collapse: collapse !important;
   margin: 6px 12px 10px !important;
-  background: #fff !important;
+  background: var(--mz-surface) !important;
   border: 1px solid var(--mz-border) !important;
   border-radius: 8px;
   overflow: hidden;
   width: auto !important;
 }
 html.mz-on .cuerpo.detall th {
-  background: #fafcfb !important;
+  background: var(--mz-row) !important;
   color: var(--mz-muted) !important;
   font-size: 11px !important;
   text-transform: uppercase;
@@ -788,10 +788,10 @@ html.mz-on .cuerpo.detall td {
   background: transparent !important;
   padding: 6px 12px !important;
   border: 0 !important;
-  border-bottom: 1px solid #f0f3f1 !important;
+  border-bottom: 1px solid var(--mz-line-soft) !important;
   font-size: 13px !important;
 }
-html.mz-on .cuerpo.detall tr.filas:nth-child(even) td { background: #fafcfb !important; }
+html.mz-on .cuerpo.detall tr.filas:nth-child(even) td { background: var(--mz-row) !important; }
 html.mz-on body:has(.cuerpo.detall) .pie,
 html.mz-on body:has(.cuerpo.detall) .bordeizqinf,
 html.mz-on body:has(.cuerpo.detall) .bordeizqsup { background: transparent !important; background-image: none !important; }
@@ -947,7 +947,7 @@ html.mz-on body.entrada input.botonsubmit {
   font-size: 15px !important;
   padding: 10px 16px !important;
 }
-html.mz-on body.entrada input.botonsubmit:hover { background: var(--mz-green-dark) !important; }
+html.mz-on body.entrada input.botonsubmit:hover { background: var(--mz-green-deep) !important; }
 html.mz-on body.entrada .derecha a.botonsubmit {
   justify-content: center;
   background: transparent !important;
@@ -1038,7 +1038,7 @@ html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(2) { font-weight:
 html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(5) { white-space: normal; min-width: 90px; }
 /* Status as a tag */
 html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(6) {
-  color: #8a5a00 !important;
+  color: var(--mz-amber) !important;
   font-weight: 700 !important;
   text-transform: capitalize;
 }
@@ -1068,14 +1068,14 @@ html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(n+7) a {
 html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(n+7) a img { width: 24px !important; height: 24px !important; object-fit: contain; }
 html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(7) a { color: var(--mz-muted) !important; }
 html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(7) a::after { content: "Ver"; }
-html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(7) a:hover { background: #f1f4f2; }
-html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(8) a { color: #b42318 !important; }
+html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(7) a:hover { background: var(--mz-hover); }
+html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(8) a { color: var(--mz-red) !important; }
 html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(8) a::after { content: "Anular"; }
 html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(8) a img { width: 18px !important; height: 18px !important; margin: 3px 0; opacity: .8; }
-html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(8) a:hover { background: #fdecea; box-shadow: inset 0 0 0 1px #f4b9b2; }
+html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(8) a:hover { background: var(--mz-red-soft); box-shadow: inset 0 0 0 1px var(--mz-red-line); }
 html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(9) a { color: var(--mz-green-dark) !important; background: var(--mz-green-soft); }
 html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(9) a::after { content: "Modificar"; }
-html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(9) a:hover { background: #d4eddc; }
+html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(9) a:hover { background: var(--mz-green-tint-2); }
 /* Extra spacing so Anular isn't pressed by mistake */
 html.mz-on table.tablaproductos:has(th.tn2campo1) th:nth-child(8),
 html.mz-on table.tablaproductos:has(th.tn2campo1) td:nth-child(8) { border-left: 1px dashed var(--mz-border) !important; border-right: 1px dashed var(--mz-border) !important; }
@@ -1170,7 +1170,7 @@ html.mz-on table.tblista td.campo:last-child { width: 84px !important; min-width
 /* Column header */
 html.mz-on table.tblista th.seccion,
 html.mz-on table.tblista th.secciondes {
-  background: #fafcfb !important;
+  background: var(--mz-row) !important;
   color: var(--mz-muted) !important;
   font-size: 11px !important;
   font-weight: 700 !important;
@@ -1199,8 +1199,8 @@ html.mz-on table.tblista tr > th.seccion2:last-child { border-radius: 0 8px 8px 
 html.mz-on table.tblista tr:has(th.seccion2) th { padding-top: 8px !important; }
 html.mz-on table.tblista + .espacio, html.mz-on body:has(table.tblista) .espacio { height: 6px !important; background: transparent !important; }
 /* Product lines */
-html.mz-on table.tblista tr:has(td) { border-bottom: 1px solid #f0f3f1 !important; }
-html.mz-on table.tblista tr:has(td):hover td { background: #f7fbf8 !important; }
+html.mz-on table.tblista tr:has(td) { border-bottom: 1px solid var(--mz-line-soft) !important; }
+html.mz-on table.tblista tr:has(td):hover td { background: var(--mz-row-hover) !important; }
 html.mz-on table.tblista td.campo:first-child { color: var(--mz-muted) !important; font-size: 11.5px !important; font-variant-numeric: tabular-nums; }
 html.mz-on table.tblista td.campodes { text-transform: lowercase; font-weight: 500; }
 html.mz-on table.tblista td.campodes span::first-letter { text-transform: uppercase; }
@@ -1216,7 +1216,7 @@ html.mz-on table.tblfinal {
   min-width: 300px;
   width: auto !important;
   border-collapse: collapse !important;
-  background: #fafcfb !important;
+  background: var(--mz-row) !important;
   border: 1px solid var(--mz-border) !important;
   border-radius: 10px;
   overflow: hidden;
@@ -1268,7 +1268,7 @@ html.mz-on.mz-photos table.tblista td.campodes .mz-thumb img { width: 44px; heig
 html.mz-on.mz-photos table.tblista td.campodes .mz-thumb-empty::before { content: ""; }
 @media print {
   html.mz-on .mz-thumb { display: none !important; }
-  html.mz-on body:has(table.tblista) { background: #fff !important; padding: 0 !important; }
+  html.mz-on body:has(table.tblista) { background: var(--mz-surface) !important; padding: 0 !important; }
   html.mz-on .marcopral { border: 0 !important; box-shadow: none !important; }
 }
 @media (max-width: 600px) {
@@ -1358,7 +1358,7 @@ html.mz-on.mz-photos .mz-thumb {
   height: 56px;
   margin: 0 12px 0 0;
   border-radius: 8px;
-  background: #f1f4f2;
+  background: var(--mz-hover);
   overflow: visible;
   position: relative;
   flex: none;
@@ -1372,7 +1372,7 @@ html.mz-on.mz-photos .mz-thumb img {
   object-fit: cover;
   border-radius: 8px;
   display: block;
-  background: #fff;
+  background: var(--mz-surface);
   transition: transform .15s ease, box-shadow .15s ease;
   transform-origin: left center;
   position: relative;
@@ -1384,7 +1384,7 @@ html.mz-on.mz-photos .mz-thumb img:hover {
   z-index: 5;
 }
 html.mz-on.mz-photos .mz-thumb-loading {
-  background: linear-gradient(90deg, #eef2ef 25%, #f7f9f8 50%, #eef2ef 75%);
+  background: linear-gradient(90deg, var(--mz-hover) 25%, var(--mz-row) 50%, var(--mz-hover) 75%);
   background-size: 200% 100%;
   animation: mz-shimmer 1.2s infinite linear;
 }
@@ -1397,7 +1397,7 @@ html.mz-on.mz-photos .mz-thumb-empty::before {
   justify-content: center;
   font-size: 9.5px;
   font-weight: 600;
-  color: #9aa6a0;
+  color: var(--mz-faint);
   text-align: center;
 }
 @keyframes mz-shimmer { to { background-position: -200% 0; } }
@@ -1430,14 +1430,34 @@ html.mz-on {
   --mz-brown: #714000;
   --mz-cta: #009234;
   --mz-cta-dark: #007a2b;
+  /* Fills that stay dark green in both schemes (white text on top) */
+  --mz-green-deep: #006631;
+  --mz-cta-deep: #007a2b;
+  /* Neutral and tinted surfaces (redefined in dark mode) */
+  --mz-row: #fafcfb;
+  --mz-row-hover: #f7fbf8;
+  --mz-hover: #f2f2f2;
+  --mz-line-soft: #f0f3f1;
+  --mz-field-line: #cfcfcf;
+  --mz-faint: #9a9a9a;
+  --mz-placeholder: #b3b3b3;
+  --mz-amber: #8a5a00;
+  --mz-yellow-soft: #fff3d6;
+  --mz-green-tint: #e5f4ea;
+  --mz-green-tint-2: #d4eddc;
+  --mz-red: #b3261e;
+  --mz-red-soft: #fde8e6;
+  --mz-red-line: #f4b9b2;
+  --mz-backdrop: rgba(0,0,0,.35);
+  --mz-photo-tile: #f6f6f6;
 }
 html.mz-on,
 html.mz-on body { font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important; }
-html.mz-on body { background: #fff !important; color: var(--mz-ink) !important; }
+html.mz-on body { background: var(--mz-surface) !important; color: var(--mz-ink) !important; }
 
 /* ---- Top strip (legal links) ---- */
 html.mz-on body.body_verde:not(:has(.cuerpo.detall)) {
-  background: #fff !important;
+  background: var(--mz-surface) !important;
   border-bottom: 1px solid var(--mz-line);
 }
 html.mz-on .mapaweb a,
@@ -1446,21 +1466,21 @@ html.mz-on .mapaweb a:hover { color: var(--mz-ink) !important; }
 html.mz-on .mapaweb img { filter: grayscale(1) brightness(.6); }
 
 /* ---- Left column: search box + categories ---- */
-html.mz-on body.colorfondo { background: #fff !important; border-right: 1px solid var(--mz-line); }
+html.mz-on body.colorfondo { background: var(--mz-surface) !important; border-right: 1px solid var(--mz-line); }
 html.mz-on #busc_ref,
 html.mz-on #busc_marca {
-  border: 1px solid #cfcfcf !important;
+  border: 1px solid var(--mz-field-line) !important;
   border-radius: 100px !important;
   padding: 2px 12px !important;
   font-size: 13px !important;
-  background: #fff !important;
+  background: var(--mz-surface) !important;
 }
 html.mz-on #busc_ref:focus,
 html.mz-on #busc_marca:focus { border-color: var(--mz-cta) !important; box-shadow: 0 0 0 3px rgba(0,146,52,.15) !important; }
 html.mz-on .textobuscador1 { background: transparent !important; color: var(--mz-ink) !important; text-align: left; padding-left: 6px !important; font-size: 12px !important; }
 html.mz-on .textobuscador3 label { color: var(--mz-grey) !important; font-weight: 600 !important; }
 html.mz-on .cuerposeccion {
-  background: #fff !important;
+  background: var(--mz-surface) !important;
   border-radius: 0 !important;
   border-top: 1px solid var(--mz-line);
   border-bottom: 1px solid var(--mz-line);
@@ -1476,7 +1496,7 @@ html.mz-on a.textoseccion {
 }
 html.mz-on a.textoseccion::first-letter { text-transform: uppercase; }
 
-html.mz-on body.fondoverde { background: #fff !important; border-right: 1px solid var(--mz-line) !important; }
+html.mz-on body.fondoverde { background: var(--mz-surface) !important; border-right: 1px solid var(--mz-line) !important; }
 html.mz-on ul.ulnivel1,
 html.mz-on body.fondoverde ul { padding: 0 !important; }
 html.mz-on body.fondoverde li { margin: 0 !important; }
@@ -1490,14 +1510,14 @@ html.mz-on a.level1 {
   font-weight: 400 !important;
   color: var(--mz-ink) !important;
 }
-html.mz-on body.fondoverde a:hover { background: #f2f2f2 !important; color: var(--mz-ink) !important; }
-html.mz-on body.fondoverde ul ul { background: #fafafa !important; }
+html.mz-on body.fondoverde a:hover { background: var(--mz-hover) !important; color: var(--mz-ink) !important; }
+html.mz-on body.fondoverde ul ul { background: var(--mz-row) !important; }
 html.mz-on body.fondoverde ul ul a { color: var(--mz-ink-2) !important; padding-left: 22px !important; font-size: 13px !important; }
 html.mz-on body.fondoverde ul ul ul { border-left: 0 !important; margin-left: 0 !important; }
 html.mz-on body.fondoverde ul ul ul a { padding-left: 34px !important; color: var(--mz-grey) !important; }
 
 /* ---- Top navigation: text links like the new site ---- */
-html.mz-on body.estilo3 { background: #fff !important; border-bottom: 1px solid var(--mz-line) !important; }
+html.mz-on body.estilo3 { background: var(--mz-surface) !important; border-bottom: 1px solid var(--mz-line) !important; }
 html.mz-on body.estilo3 ul.botonestop { gap: 2px !important; align-items: center; height: 100%; }
 html.mz-on body.estilo3 a.botonsubmitmenu {
   background: transparent !important;
@@ -1515,11 +1535,11 @@ html.mz-on body.estilo3 a.botonsubmitmenu:hover {
 }
 
 /* ---- Order strip: rounded grey notice ---- */
-html.mz-on body.estilo4 { background: #fff !important; }
+html.mz-on body.estilo4 { background: var(--mz-surface) !important; }
 html.mz-on .toppedido {
   margin: 8px 16px !important;
   padding: 10px 14px !important;
-  background: #f0f0f0 !important;
+  background: var(--mz-hover) !important;
   border-radius: 6px;
   white-space: nowrap;
   overflow: hidden;
@@ -1598,7 +1618,7 @@ html.mz-on.mz-photos table.tablaproductos:has(th.tn1campo1) td.tdline .mz-thumb 
   height: auto !important;
   aspect-ratio: 1;
   margin: 0 0 10px !important;
-  background: var(--mz-tile) !important;
+  background: var(--mz-photo-tile) !important;
   border-radius: 6px !important;
   overflow: hidden !important;
 }
@@ -1617,7 +1637,7 @@ html.mz-on.mz-photos table.tablaproductos:has(th.tn1campo1) tr:hover td.tdline .
 html.mz-on.mz-photos table.tablaproductos:has(th.tn1campo1) .mz-thumb-empty::before {
   content: "Sin foto" !important;
   font-size: 12px !important;
-  color: #b3b3b3 !important;
+  color: var(--mz-placeholder) !important;
 }
 
 /* Price */
@@ -1650,17 +1670,17 @@ html.mz-on table.tablaproductos:has(th.tn1campo1) tr > td:nth-child(4) {
 html.mz-on table.tablaproductos:has(th.tn1campo1) a.suma_resta {
   width: 30px !important;
   height: 30px !important;
-  background: #fff !important;
-  border: 1px solid #cfcfcf !important;
+  background: var(--mz-surface) !important;
+  border: 1px solid var(--mz-field-line) !important;
   color: var(--mz-ink-2) !important;
   font-size: 17px !important;
 }
-html.mz-on table.tablaproductos:has(th.tn1campo1) a.suma_resta:hover { border-color: var(--mz-ink-2) !important; background: #fff !important; color: var(--mz-ink) !important; }
+html.mz-on table.tablaproductos:has(th.tn1campo1) a.suma_resta:hover { border-color: var(--mz-ink-2) !important; background: var(--mz-surface) !important; color: var(--mz-ink) !important; }
 html.mz-on table.tablaproductos:has(th.tn1campo1) input.listaprod {
   width: 52px !important;
   height: 30px !important;
   border-radius: 100px !important;
-  border: 1px solid #cfcfcf !important;
+  border: 1px solid var(--mz-field-line) !important;
   font-size: 14px !important;
 }
 
@@ -1682,11 +1702,11 @@ html.mz-on table.tablaproductos:has(th.tn1campo1) tr > td:nth-child(5)::after {
   color: var(--mz-brown);
   font-size: 14px;
   font-weight: 600;
-  background: #fff;
+  background: var(--mz-surface);
   pointer-events: none;
   transition: background .12s;
 }
-html.mz-on table.tablaproductos:has(th.tn1campo1) tr > td:nth-child(5):hover::after { background: #fff3d6; }
+html.mz-on table.tablaproductos:has(th.tn1campo1) tr > td:nth-child(5):hover::after { background: var(--mz-yellow-soft); }
 html.mz-on table.tablaproductos:has(th.tn1campo1) tr > td:nth-child(5):active::after { background: var(--mz-yellow); }
 html.mz-on table.tablaproductos:has(th.tn1campo1) tr > td:nth-child(5) img.img_pointer2,
 html.mz-on table.tablaproductos:has(th.tn1campo1) tr > td:nth-child(5) #imgCesta {
@@ -1705,16 +1725,16 @@ html.mz-on table.tablaproductos:has(th.tn1campo1) tr > td:nth-child(5) #imgCesta
 /* Pagination */
 html.mz-on div.divbotnav a.botonsubmitmenu,
 html.mz-on div.divbotnav input[type="button"] {
-  background: #fff !important;
+  background: var(--mz-surface) !important;
   border: 1px solid var(--mz-yellow) !important;
   color: var(--mz-brown) !important;
   padding: 6px 16px !important;
   font-size: 13.5px !important;
 }
-html.mz-on div.divbotnav a.botonsubmitmenu:hover { background: #fff3d6 !important; }
+html.mz-on div.divbotnav a.botonsubmitmenu:hover { background: var(--mz-yellow-soft) !important; }
 
 /* ---- Basket: "cart"-style panel ---- */
-html.mz-on body.fondomargen { background: #fff !important; border-left: 1px solid var(--mz-line) !important; }
+html.mz-on body.fondomargen { background: var(--mz-surface) !important; border-left: 1px solid var(--mz-line) !important; }
 html.mz-on .telefonoticket { font-size: 15px !important; color: var(--mz-ink) !important; }
 html.mz-on .horarioticket { color: var(--mz-grey) !important; }
 html.mz-on div.clsTabSelected { color: var(--mz-ink) !important; border-bottom-color: var(--mz-cta) !important; }
@@ -1753,8 +1773,8 @@ html.mz-on #tblTicket td.celda221 img { width: 13px !important; }
 html.mz-on #tblTicket a.suma_resta {
   width: 22px !important;
   height: 22px !important;
-  background: #fff !important;
-  border: 1px solid #cfcfcf !important;
+  background: var(--mz-surface) !important;
+  border: 1px solid var(--mz-field-line) !important;
   color: var(--mz-ink-2) !important;
   font-size: 14px !important;
 }
@@ -1766,7 +1786,7 @@ html.mz-on.mz-photos #tblTicket td.alto10 .mz-thumb {
   width: 36px !important;
   height: 36px !important;
   margin: 0 !important;
-  background: var(--mz-tile) !important;
+  background: var(--mz-photo-tile) !important;
   border-radius: 6px !important;
   display: flex !important;
   align-items: center;
@@ -1803,7 +1823,7 @@ html.mz-on .lineabotonesticket .lineabotones11 .lineabotones1 { width: auto !imp
 html.mz-on .lineabotonesticket .lineabotones11 li {
   width: 34px !important;
   height: 34px;
-  border: 1px solid #cfcfcf;
+  border: 1px solid var(--mz-field-line);
   border-radius: 50%;
   display: flex !important;
   align-items: center;
@@ -1844,9 +1864,9 @@ html.mz-on .lineabotonesticket a.botonsubmit:not(#imgGuardar)::after {
   font-weight: 700;
   color: #fff;
 }
-html.mz-on .lineabotonesticket a.botonsubmit:not(#imgGuardar):hover { background: var(--mz-cta-dark) !important; }
+html.mz-on .lineabotonesticket a.botonsubmit:not(#imgGuardar):hover { background: var(--mz-cta-deep) !important; }
 html.mz-on .lineabotonesticket a#imgGuardar {
-  background: #fff !important;
+  background: var(--mz-surface) !important;
   border: 1px solid var(--mz-yellow) !important;
 }
 html.mz-on .lineabotonesticket a#imgGuardar::after {
@@ -1855,7 +1875,7 @@ html.mz-on .lineabotonesticket a#imgGuardar::after {
   font-weight: 600;
   color: var(--mz-brown);
 }
-html.mz-on .lineabotonesticket a#imgGuardar:hover { background: #fff3d6 !important; }
+html.mz-on .lineabotonesticket a#imgGuardar:hover { background: var(--mz-yellow-soft) !important; }
 
 /* Shopping guide on white */
 html.mz-on body.bodyguia li.fila { box-shadow: none !important; border-color: var(--mz-line) !important; }
@@ -1874,7 +1894,7 @@ html.mz-on .cabecera_ppal .num_prod,
 html.mz-on #Cabezera .num_prod { margin: 2px 0 18px !important; padding: 0 0 16px !important; }
 /* Logo: use the green-on-white version the site already has (order "Ver" view) */
 html.mz-on .imagenlogo {
-  background: #fff !important;
+  background: var(--mz-surface) !important;
   padding: 3px 0 0 6px !important;
   height: 34px !important;
   box-sizing: border-box;
@@ -1889,11 +1909,11 @@ html.mz-on .imagenlogo img {
 }
 /* Left column footer */
 html.mz-on body.colorfondo3,
-html.mz-on body.colorfondo3 * { background: #fff !important; background-image: none !important; border-color: var(--mz-line) !important; }
+html.mz-on body.colorfondo3 * { background: var(--mz-surface) !important; background-image: none !important; border-color: var(--mz-line) !important; }
 html.mz-on body.colorfondo3 img { visibility: hidden !important; }
 
 /* ---------- Landing / login v2 (new store style) ---------- */
-html.mz-on body.entrada { background: #fff !important; }
+html.mz-on body.entrada { background: var(--mz-surface) !important; }
 html.mz-on body.entrada .indexmapaweb a { color: var(--mz-grey) !important; }
 html.mz-on .cabecera_entrada { border-bottom: 1px solid var(--mz-line); padding: 12px 0 18px !important; margin-bottom: 28px !important; }
 html.mz-on .cabecera_entrada .logomerca img { height: 46px !important; }
@@ -1925,7 +1945,7 @@ html.mz-on body.entrada .izquierda > ul > li::after {
   font-size: 24px;
   color: var(--mz-grey);
 }
-html.mz-on body.entrada .izquierda > ul > li:hover { border-color: #cfcfcf !important; background: #fafafa !important; }
+html.mz-on body.entrada .izquierda > ul > li:hover { border-color: var(--mz-field-line) !important; background: var(--mz-row) !important; }
 html.mz-on body.entrada .izquierda h2,
 html.mz-on body.entrada .izquierda h2 a { font-size: 16px !important; color: var(--mz-ink) !important; }
 html.mz-on body.entrada .izquierda h2 a::after { content: ""; position: absolute; inset: 0; } /* whole card clickable */
@@ -1967,9 +1987,9 @@ html.mz-on body.entrada #password {
   width: 100% !important;
   height: 44px !important;
   padding: 0 14px !important;
-  border: 1px solid #cfcfcf !important;
+  border: 1px solid var(--mz-field-line) !important;
   border-radius: 8px !important;
-  background: #fff !important;
+  background: var(--mz-surface) !important;
   font-size: 15px !important;
   color: var(--mz-ink) !important;
   outline: none !important;
@@ -1987,7 +2007,7 @@ html.mz-on body.entrada input.botonsubmit {
   text-transform: none !important;
   letter-spacing: 0 !important;
 }
-html.mz-on body.entrada input.botonsubmit:hover { background: var(--mz-cta-dark) !important; }
+html.mz-on body.entrada input.botonsubmit:hover { background: var(--mz-cta-deep) !important; }
 html.mz-on body.entrada .derecha a.botonsubmit {
   border: 0 !important;
   background: transparent !important;
@@ -2049,10 +2069,10 @@ html.mz-on.mz-photos table.tablaproductos:has(th.tn1campo1) td.tdline .mz-thumb:
 html.mz-on.mz-photos table.tablaproductos:has(th.tn1campo1) td.tdline .mz-thumb-empty::after { content: "Elegir foto"; opacity: 1; left: 50%; transform: translateX(-50%); bottom: 12px; }
 html.mz-on.mz-photos table.tablaproductos:has(th.tn1campo1) td.tdline .mz-thumb:hover::after { opacity: 1; }
 html.mz-on.mz-photos table.tablaproductos:has(th.tn1campo1) .mz-thumb-empty::before { content: "Sin foto" !important; }
-html.mz-on.mz-photos #tblTicket td.alto10 .mz-thumb-empty { border: 1px dashed #cfcfcf; }
-html.mz-on.mz-photos #tblTicket td.alto10 .mz-thumb-empty::before { content: "+" !important; position: static !important; color: #9a9a9a; font-size: 16px; font-weight: 400; }
-html.mz-on.mz-photos table.tblista td.campodes .mz-thumb-empty { border: 1px dashed #cfcfcf; }
-html.mz-on.mz-photos table.tblista td.campodes .mz-thumb-empty::before { content: "+" !important; display: flex; align-items: center; justify-content: center; height: 100%; color: #9a9a9a; font-size: 18px; }
+html.mz-on.mz-photos #tblTicket td.alto10 .mz-thumb-empty { border: 1px dashed var(--mz-field-line); }
+html.mz-on.mz-photos #tblTicket td.alto10 .mz-thumb-empty::before { content: "+" !important; position: static !important; color: var(--mz-faint); font-size: 16px; font-weight: 400; }
+html.mz-on.mz-photos table.tblista td.campodes .mz-thumb-empty { border: 1px dashed var(--mz-field-line); }
+html.mz-on.mz-photos table.tblista td.campodes .mz-thumb-empty::before { content: "+" !important; display: flex; align-items: center; justify-content: center; height: 100%; color: var(--mz-faint); font-size: 18px; }
 
 .mz-picker-backdrop {
   position: fixed;
@@ -2072,29 +2092,29 @@ html.mz-on.mz-photos table.tblista td.campodes .mz-thumb-empty::before { content
   max-height: calc(100vh - 48px);
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--mz-surface);
   border-radius: 12px;
   box-shadow: 0 16px 48px rgba(0,0,0,.25);
   overflow: hidden;
-  color: #000;
+  color: var(--mz-ink);
 }
 .mz-picker-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 4px; font-size: 18px; }
-.mz-picker-x { border: 0; background: none; font-size: 26px; line-height: 1; cursor: pointer; color: #6f6f6f; padding: 0 4px; }
-.mz-picker-x:hover { color: #000; }
-.mz-picker-sub { padding: 0 18px 10px; font-size: 13px; color: #6f6f6f; }
+.mz-picker-x { border: 0; background: none; font-size: 26px; line-height: 1; cursor: pointer; color: var(--mz-grey); padding: 0 4px; }
+.mz-picker-x:hover { color: var(--mz-ink); }
+.mz-picker-sub { padding: 0 18px 10px; font-size: 13px; color: var(--mz-grey); }
 .mz-picker-sub::first-letter { text-transform: uppercase; }
 .mz-picker-search {
   margin: 0 18px 10px;
   height: 40px;
   padding: 0 14px;
-  border: 1px solid #cfcfcf;
+  border: 1px solid var(--mz-field-line);
   border-radius: 100px;
   font: inherit;
   font-size: 14px;
   outline: none;
 }
-.mz-picker-search:focus { border-color: #009234; box-shadow: 0 0 0 3px rgba(0,146,52,.15); }
-.mz-picker-msg { padding: 0 18px; font-size: 13px; color: #6f6f6f; }
+.mz-picker-search:focus { border-color: var(--mz-cta); box-shadow: 0 0 0 3px rgba(0,146,52,.15); }
+.mz-picker-msg { padding: 0 18px; font-size: 13px; color: var(--mz-grey); }
 .mz-picker-msg:empty { display: none; }
 .mz-picker-grid {
   display: grid;
@@ -2110,20 +2130,20 @@ html.mz-on.mz-photos table.tblista td.campodes .mz-thumb-empty::before { content
   padding: 0 0 8px;
   border: 1px solid transparent;
   border-radius: 8px;
-  background: #fff;
+  background: var(--mz-surface);
   cursor: pointer;
   text-align: left;
   font: inherit;
 }
-.mz-picker-item:hover { border-color: #fcb831; }
-.mz-picker-item img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #f6f6f6; border-radius: 6px; mix-blend-mode: multiply; }
-.mz-picker-name { font-size: 12.5px; line-height: 1.35; padding: 0 4px; color: #000; }
-.mz-picker-price { font-size: 12.5px; font-weight: 700; padding: 0 4px; color: #000; }
-.mz-picker-foot { display: flex; gap: 8px; justify-content: flex-end; padding: 10px 18px 14px; border-top: 1px solid #e6e6e6; }
+.mz-picker-item:hover { border-color: var(--mz-yellow); }
+.mz-picker-item img { width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--mz-photo-tile); border-radius: 6px; mix-blend-mode: multiply; }
+.mz-picker-name { font-size: 12.5px; line-height: 1.35; padding: 0 4px; color: var(--mz-ink); }
+.mz-picker-price { font-size: 12.5px; font-weight: 700; padding: 0 4px; color: var(--mz-ink); }
+.mz-picker-foot { display: flex; gap: 8px; justify-content: flex-end; padding: 10px 18px 14px; border-top: 1px solid var(--mz-line); }
 .mz-picker-btn {
-  border: 1px solid #fcb831;
-  background: #fff;
-  color: #714000;
+  border: 1px solid var(--mz-yellow);
+  background: var(--mz-surface);
+  color: var(--mz-brown);
   border-radius: 100px;
   padding: 7px 14px;
   font: inherit;
@@ -2131,7 +2151,7 @@ html.mz-on.mz-photos table.tblista td.campodes .mz-thumb-empty::before { content
   font-weight: 600;
   cursor: pointer;
 }
-.mz-picker-btn:hover { background: #fff3d6; }
+.mz-picker-btn:hover { background: var(--mz-yellow-soft); }
 
 /* =====================================================================
    v3 RESPONSIVE — fixes for all resolutions
@@ -2181,7 +2201,7 @@ html.mz-on div.divbotnav {
   max-width: 100% !important;
   height: auto !important;
   box-sizing: border-box !important;
-  background: #fff !important;
+  background: var(--mz-surface) !important;
   border-top: 1px solid var(--mz-line) !important;
   position: static !important;
 }
@@ -2361,7 +2381,7 @@ html.mz-on body.colorfondo3 .marcocentrado2 { width: 100% !important; min-width:
     padding: 6px 4px !important;
     border: 1px solid var(--mz-line);
   }
-  html.mz-on table.tablaproductos:has(th.tn2campo1) tbody tr > td:nth-child(8) a { border-color: #f4b9b2; }
+  html.mz-on table.tablaproductos:has(th.tn2campo1) tbody tr > td:nth-child(8) a { border-color: var(--mz-red-line); }
   html.mz-on table.tablaproductos:has(th.tn2campo1) tbody tr > td:nth-child(9) a { border-color: transparent; }
   html.mz-on table.tablaproductos:has(th.tn2campo1) tbody tr > td:nth-child(n+7) a img { width: 18px !important; height: 18px !important; margin: 0 !important; }
   html.mz-on .tablalista:has(th.tn2campo1) { overflow-x: hidden !important; }
@@ -2532,14 +2552,14 @@ html.mz-on body.colorfondo #busc_ref {
   height: 42px !important;
   margin: 0 !important;
   padding: 0 44px 0 38px !important;
-  border: 1px solid #cfcfcf !important;
+  border: 1px solid var(--mz-field-line) !important;
   border-radius: 100px !important;
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%236f6f6f' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") no-repeat 13px center / 18px 18px !important;
+  background: var(--mz-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%236f6f6f' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") no-repeat 13px center / 18px 18px !important;
   color: var(--mz-ink) !important;
   font-size: 14.5px !important;
   box-shadow: none !important;
 }
-html.mz-on body.colorfondo #busc_ref:hover { border-color: #a9a9a9 !important; }
+html.mz-on body.colorfondo #busc_ref:hover { border-color: var(--mz-faint) !important; }
 html.mz-on body.colorfondo #busc_ref::placeholder,
 html.mz-on body.colorfondo #busc_marca::placeholder { color: var(--mz-grey); opacity: 1; }
 
@@ -2561,7 +2581,7 @@ html.mz-on body.colorfondo #busc_marca:hover { border-color: var(--mz-line) !imp
 html.mz-on body.colorfondo #busc_ref:focus,
 html.mz-on body.colorfondo #busc_marca:focus {
   border-color: var(--mz-cta) !important;
-  background-color: #fff !important;
+  background-color: var(--mz-surface) !important;
   box-shadow: 0 0 0 3px rgba(0,146,52,.15) !important;
 }
 
@@ -2580,7 +2600,7 @@ html.mz-on body.colorfondo .izqdoancho2 {
   background: var(--mz-cta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") no-repeat center / 16px 16px !important;
   transition: background-color .15s;
 }
-html.mz-on body.colorfondo .izqdoancho2:hover { background-color: var(--mz-cta-dark) !important; }
+html.mz-on body.colorfondo .izqdoancho2:hover { background-color: var(--mz-cta-deep) !important; }
 html.mz-on body.colorfondo .izqdoancho2:has(#imgBuscar:focus-visible) { box-shadow: 0 0 0 3px rgba(0,146,52,.3); }
 html.mz-on body.colorfondo #imgBuscar {
   display: block !important;
@@ -2602,7 +2622,7 @@ html.mz-on body.colorfondo .cuerposeccion {
   height: auto !important;
   margin: 12px 0 0 !important;
   padding: 0 !important;
-  background: #fff !important;
+  background: var(--mz-surface) !important;
   border: 0 !important;
   border-top: 1px solid var(--mz-line) !important;
   border-radius: 0 !important;
@@ -2668,7 +2688,7 @@ html.mz-on body.fondoverde a.level1 {
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-html.mz-on body.fondoverde a:hover { background: #f2f2f2 !important; color: var(--mz-ink) !important; }
+html.mz-on body.fondoverde a:hover { background: var(--mz-hover) !important; color: var(--mz-ink) !important; }
 html.mz-on body.fondoverde a:focus-visible { outline: 2px solid var(--mz-cta) !important; outline-offset: -2px; }
 /* Arrow on sections that expand (leaves don't get one) */
 html.mz-on body.fondoverde a[href*="CambiarEstado"] { padding-right: 30px !important; }
@@ -2690,14 +2710,14 @@ html.mz-on body.fondoverde li:has(> ul) > a[href*="CambiarEstado"]::after { tran
 /* Open section: bold; its subsections with background and indent */
 html.mz-on body.fondoverde li:has(> ul) > a,
 html.mz-on body.fondoverde li:has(> ul) > a[class] { font-weight: 700 !important; }
-html.mz-on body.fondoverde ul ul { background: #fafafa !important; padding: 2px 0 6px !important; }
+html.mz-on body.fondoverde ul ul { background: var(--mz-row) !important; padding: 2px 0 6px !important; }
 html.mz-on body.fondoverde ul ul ul { background: transparent !important; padding: 0 0 4px !important; }
 html.mz-on body.fondoverde ul ul a { min-height: 36px !important; padding: 7px 14px 7px 24px !important; font-size: 13.5px !important; color: var(--mz-ink-2) !important; }
 html.mz-on body.fondoverde ul ul ul a { min-height: 34px !important; padding: 6px 14px 6px 34px !important; font-size: 13px !important; color: var(--mz-grey) !important; }
 html.mz-on body.fondoverde ul ul li:has(> ul) > a { color: var(--mz-ink) !important; }
 /* Section currently being viewed (the site marks the last opened one with "menys") */
 html.mz-on body.fondoverde li[style*="menys"]:not(:has(> ul)) > a {
-  background: #e5f4ea !important;
+  background: var(--mz-green-tint) !important;
   color: var(--mz-cta-dark) !important;
   font-weight: 700 !important;
   box-shadow: inset 3px 0 0 var(--mz-cta) !important;
@@ -2772,9 +2792,9 @@ html.mz-on .marco_altacliente a.botonsubmit {
   min-height: 30px;
   padding: 4px 14px !important;
   margin: 4px 6px 4px 0 !important;
-  border: 1px solid #cfcfcf !important;
+  border: 1px solid var(--mz-field-line) !important;
   border-radius: 100px !important;
-  background: #fff !important;
+  background: var(--mz-surface) !important;
   color: var(--mz-ink) !important;
   font-size: 12.5px !important;
   font-weight: 600 !important;
@@ -2785,14 +2805,14 @@ html.mz-on .marco_altacliente a.botonsubmit {
 html.mz-on .marco_altacliente a.botonsubmit::first-letter { text-transform: uppercase; }
 html.mz-on .marco_altacliente a.botonsubmit:hover { border-color: var(--mz-ink) !important; }
 html.mz-on .marco_altacliente a.botonsubmit[href*="funcionboton(9)"] { background: var(--mz-cta) !important; border-color: var(--mz-cta) !important; color: #fff !important; }
-html.mz-on .marco_altacliente a.botonsubmit[href*="funcionboton(9)"]:hover { background: var(--mz-cta-dark) !important; }
+html.mz-on .marco_altacliente a.botonsubmit[href*="funcionboton(9)"]:hover { background: var(--mz-cta-deep) !important; }
 html.mz-on .marco_altacliente input[type="password"],
 html.mz-on .marco_altacliente input[type="email"],
 html.mz-on .marco_altacliente input[type="tel"] {
   border: 1px solid var(--mz-border) !important;
   border-radius: 8px !important;
   padding: 6px 10px !important;
-  background: #fff !important;
+  background: var(--mz-surface) !important;
   color: var(--mz-text) !important;
   font-size: 14px !important;
   box-sizing: border-box;
@@ -2846,21 +2866,21 @@ html.mz-on .marco_altacliente .pie img { display: none !important; }
 }
 
 /* ---- Delivery slots calendar (dialogotramos.php and the checkout slot picker) ---- */
-html.mz-on body.dialogo { background: #fff !important; color: var(--mz-ink) !important; }
-html.mz-on body.dialogo .dialogogeneral2 { width: auto !important; max-width: 760px; margin: 0 auto !important; background: #fff !important; }
+html.mz-on body.dialogo { background: var(--mz-surface) !important; color: var(--mz-ink) !important; }
+html.mz-on body.dialogo .dialogogeneral2 { width: auto !important; max-width: 760px; margin: 0 auto !important; background: var(--mz-surface) !important; }
 html.mz-on body.dialogo .cabeceramerc {
   display: flex !important;
   align-items: center;
   height: auto !important;
   padding: 12px 16px !important;
-  background: #fff !important;
+  background: var(--mz-surface) !important;
   border-bottom: 1px solid var(--mz-line) !important;
 }
 html.mz-on body.dialogo .cabeceramerc .bordeizqsup { display: none !important; }
 html.mz-on body.dialogo .cabeceramerc > * { float: none !important; width: auto !important; height: auto !important; background: transparent !important; }
 html.mz-on body.dialogo .cabeceralogo img { content: url("/imagenes/1574513923___esp/logomercahorizontal.gif"); height: 30px !important; width: auto !important; }
 html.mz-on body.dialogo .cuerpo,
-html.mz-on body.dialogo .dialogocuerpo { background: #fff !important; background-image: none !important; width: auto !important; height: auto !important; padding: 8px 4px 4px !important; overflow-x: auto; }
+html.mz-on body.dialogo .dialogocuerpo { background: var(--mz-surface) !important; background-image: none !important; width: auto !important; height: auto !important; padding: 8px 4px 4px !important; overflow-x: auto; }
 html.mz-on table.tramos { border-collapse: separate !important; border-spacing: 3px !important; margin: 0 auto !important; background: transparent !important; }
 html.mz-on table.tramos th {
   background: transparent !important;
@@ -2886,16 +2906,16 @@ html.mz-on table.tramos td {
   color: var(--mz-grey) !important;
 }
 html.mz-on table.tramos td a { color: inherit !important; text-decoration: none !important; display: block; line-height: 30px; }
-html.mz-on table.tramos td.celdacalendariolibre { background: #e5f4ea !important; color: var(--mz-cta-dark) !important; }
-html.mz-on table.tramos td.celdacalendariolibre:has(a):hover { background: #cdebd7 !important; }
+html.mz-on table.tramos td.celdacalendariolibre { background: var(--mz-green-tint) !important; color: var(--mz-cta-dark) !important; }
+html.mz-on table.tramos td.celdacalendariolibre:has(a):hover { background: var(--mz-green-tint-2) !important; }
 html.mz-on table.tramos td.celdacalendarioselec { background: var(--mz-cta) !important; color: #fff !important; }
-html.mz-on table.tramos td[class*="complet"] { background: #fde8e6 !important; color: #b3261e !important; }
+html.mz-on table.tramos td[class*="complet"] { background: var(--mz-red-soft) !important; color: var(--mz-red) !important; }
 html.mz-on body.dialogo .leyenda { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 8px 18px; height: auto !important; padding: 10px 0 !important; background: transparent !important; }
 html.mz-on body.dialogo .leyenda > div { display: flex !important; align-items: center; gap: 6px; float: none !important; width: auto !important; margin: 0 !important; }
 html.mz-on body.dialogo .leyenda .Leyendas { width: 14px !important; height: 14px !important; border-radius: 4px; margin: 0 !important; float: none !important; }
-html.mz-on body.dialogo .leyenda .estilo11 { background: #e5f4ea !important; border: 1px solid var(--mz-cta) !important; }
-html.mz-on body.dialogo .leyenda .estilo13 { background: #fde8e6 !important; border: 1px solid #b3261e !important; }
-html.mz-on body.dialogo .leyenda .estilo14 { background: var(--mz-tile) !important; border: 1px solid #cfcfcf !important; }
+html.mz-on body.dialogo .leyenda .estilo11 { background: var(--mz-green-tint) !important; border: 1px solid var(--mz-cta) !important; }
+html.mz-on body.dialogo .leyenda .estilo13 { background: var(--mz-red-soft) !important; border: 1px solid var(--mz-red) !important; }
+html.mz-on body.dialogo .leyenda .estilo14 { background: var(--mz-tile) !important; border: 1px solid var(--mz-field-line) !important; }
 html.mz-on body.dialogo .leyenda .LeyendasFormFinal { color: var(--mz-grey) !important; font-size: 12.5px !important; font-weight: 600 !important; }
 html.mz-on body.dialogo a.botonsubmit,
 html.mz-on body.dialogo input.botonsubmit {
@@ -2904,9 +2924,9 @@ html.mz-on body.dialogo input.botonsubmit {
   justify-content: center;
   min-height: 34px;
   padding: 4px 22px !important;
-  border: 1px solid #cfcfcf !important;
+  border: 1px solid var(--mz-field-line) !important;
   border-radius: 100px !important;
-  background: #fff !important;
+  background: var(--mz-surface) !important;
   color: var(--mz-ink) !important;
   font-size: 13px !important;
   font-weight: 600 !important;
@@ -3010,12 +3030,12 @@ html.mz-on .cuerpo.detall .mz-sheet-photo {
   aspect-ratio: 1;
   margin: 0 0 12px 16px;
   border-radius: 10px;
-  background: var(--mz-tile);
+  background: var(--mz-photo-tile);
   overflow: hidden;
 }
 html.mz-on .cuerpo.detall .mz-sheet-photo img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 html.mz-on .cuerpo.detall .mz-sheet-photo.mz-thumb-loading {
-  background: linear-gradient(90deg, var(--mz-tile) 0, #ececec 50%, var(--mz-tile) 100%) 0 0 / 200% 100%;
+  background: linear-gradient(90deg, var(--mz-tile) 0, var(--mz-hover) 50%, var(--mz-tile) 100%) 0 0 / 200% 100%;
   animation: mz-shimmer 1.2s linear infinite;
 }
 @media (max-width: 520px) {
@@ -3024,3 +3044,108 @@ html.mz-on .cuerpo.detall .mz-sheet-photo.mz-thumb-loading {
 
 /* Embedded sheet background */
 html.mz-on.mz-embedded body { background: var(--mz-surface) !important; }
+
+/* =====================================================================
+   DARK MODE (1.8)
+   content.js adds "mz-dark" to <html> when the popup setting is "Oscuro",
+   or when it is "Automático" and the system prefers a dark scheme.
+   Almost everything is driven by the --mz-* variables; the rules below
+   only cover what variables cannot (photos, old GIF images, SVG icons).
+   ===================================================================== */
+html.mz-on.mz-dark {
+  color-scheme: dark;
+  /* Surfaces */
+  --mz-bg: #0f1311;
+  --mz-surface: #171b19;
+  --mz-tile: #212624;
+  --mz-row: #1b201d;
+  --mz-row-hover: #202823;
+  --mz-hover: #262d29;
+  --mz-photo-tile: #eef0ef;
+  /* Text */
+  --mz-text: #e8ece9;
+  --mz-ink: #eef1ef;
+  --mz-ink-2: #cdd4d0;
+  --mz-muted: #a4ada8;
+  --mz-grey: #a8b0ac;
+  --mz-faint: #7f8883;
+  --mz-placeholder: #737c77;
+  /* Lines */
+  --mz-border: #2f3632;
+  --mz-line: #2f3632;
+  --mz-line-soft: #262c29;
+  --mz-field-line: #47504b;
+  /* Greens: fills keep white text readable, text greens are lighter */
+  --mz-green: #1d9a55;
+  --mz-cta: #1ea24f;
+  --mz-green-dark: #6fd49a;
+  --mz-cta-dark: #62d08c;
+  --mz-green-soft: #18301f;
+  --mz-green-tint: #183823;
+  --mz-green-tint-2: #1f4a2f;
+  /* Yellow, amber and red */
+  --mz-brown: #f7c766;
+  --mz-amber: #f0b44c;
+  --mz-yellow-soft: #3a3016;
+  --mz-red: #ff8f85;
+  --mz-red-soft: #3b1d1b;
+  --mz-red-line: #6e2f29;
+  --mz-shadow: 0 1px 2px rgba(0,0,0,.4), 0 2px 8px rgba(0,0,0,.3);
+  --mz-backdrop: rgba(0,0,0,.6);
+  background: var(--mz-bg) !important;
+}
+
+/* Product photos keep a light tile so the white-background pictures blend in
+   (multiply over light grey looks the same as in light mode) */
+/* (photo containers use --mz-photo-tile; empty and loading ones stay dark) */
+html.mz-on.mz-dark .mz-thumb-empty,
+html.mz-on.mz-dark .mz-thumb-loading { --mz-photo-tile: var(--mz-tile); }
+html.mz-on.mz-dark.mz-photos #tblTicket td.alto10 .mz-thumb img:hover { background: #fff !important; }
+html.mz-on.mz-dark.mz-photos table.tablaproductos:has(th.tn1campo1) td.tdline .mz-thumb::after {
+  background: rgba(23,27,25,.92);
+}
+html.mz-on.mz-dark .mz-picker-backdrop,
+html.mz-on.mz-dark .mz-sheet-backdrop { background: var(--mz-backdrop) !important; }
+
+/* Old site images (GIF logos and icons): light rounded tile behind them */
+html.mz-on.mz-dark .imagenlogo img,
+html.mz-on.mz-dark .marcologo img,
+html.mz-on.mz-dark .cabeceralogo img {
+  background-color: #fff !important;
+  border-radius: 7px;
+  padding: 3px 7px !important;
+  box-sizing: border-box !important;
+}
+
+/* "Añadir al carro" pressed: dark text on the yellow fill */
+html.mz-on.mz-dark table.tablaproductos:has(th.tn1campo1) tr > td:nth-child(5):active::after { color: #3b2400; }
+
+/* Form fields drawn by the original site (not restyled): dark field, light text */
+html.mz-on.mz-dark :where(input:not([type=image], [type=checkbox], [type=radio], [type=submit], [type=button]), select, textarea) {
+  background-color: var(--mz-surface) !important;
+  color: var(--mz-ink) !important;
+  border-color: var(--mz-field-line) !important;
+}
+html.mz-on.mz-dark input::placeholder { color: var(--mz-faint) !important; }
+
+/* Customer form: "required field" note in the site's dark red */
+html.mz-on.mz-dark .texthorari { color: var(--mz-red) !important; }
+
+/* Pages the theme only partly restyles (site map, cookies, accessibility, guides):
+   their own dark-grey text would vanish on the dark background */
+html.mz-on.mz-dark body.cuerpopag,
+html.mz-on.mz-dark body:has(> h4#cookies) { background: var(--mz-surface) !important; color: var(--mz-ink-2) !important; }
+html.mz-on.mz-dark body.cuerpopag :is(p, li, td, th, span, strong, b, h4, h5, label, dt, dd),
+html.mz-on.mz-dark body.cuerpopag a:is(.h2, .h3),
+html.mz-on.mz-dark body:has(> h4#cookies) :is(p, li, td, th, span, strong, b, h1, h2, h3, h4, h5, label, dt, dd) {
+  color: var(--mz-ink-2) !important;
+}
+html.mz-on.mz-dark body.cuerpopag :is(h1, h2, h3),
+html.mz-on.mz-dark body:has(> h4#cookies) :is(h1, h2, h3, h4) { color: var(--mz-ink) !important; }
+html.mz-on.mz-dark body.cuerpopag h2.web { background: var(--mz-tile) !important; }
+html.mz-on.mz-dark body.cuerpopag :is(.container, .mainContent) { background-color: transparent !important; }
+html.mz-on.mz-dark body:has(> h4#cookies) :is(table, td, th) { background-color: transparent !important; border-color: var(--mz-line) !important; }
+html.mz-on.mz-dark h1.elecabecera { color: #fff !important; }
+html.mz-on.mz-dark body.dialogo .pie { background-color: transparent !important; }
+html.mz-on.mz-dark .logomerca img,
+html.mz-on.mz-dark body.cuerpopag .marcologo img { background-color: #fff !important; border-radius: 8px; padding: 4px 8px; }

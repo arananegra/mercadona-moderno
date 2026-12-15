@@ -25,8 +25,20 @@ Los botones nuevos son los originales de la web con otro estilo.
 - **Icono de la extensión:** interruptores *Tema moderno* y *Fotos de productos*, y botón para
   actualizar el catálogo de fotos.
 - **Alt+M** dentro de la web activa/desactiva el tema al momento, sin recargar.
+- **Apariencia** (en el icono): *Automático* sigue el modo claro/oscuro del sistema;
+  *Claro* y *Oscuro* lo fijan.
 
 ## Novedades
+
+### 1.8 — Modo oscuro
+
+- Modo oscuro automático según el sistema (o fijo con *Apariencia* en el icono).
+- Todos los colores del tema pasan a variables; el modo claro se ve igual que en la 1.7.
+- Las fotos de productos van sobre un fondo claro para que no queden "recortadas" en blanco.
+- Logotipos antiguos de la web sobre una pastilla blanca.
+- Selector de fotos, ficha, calendario de tramos, Mapa web, Cookies, Accesibilidad y el
+  propio panel de la extensión también en oscuro.
+- La prueba automática comprueba el contraste del texto en claro y en oscuro.
 
 ### 1.7 — Buscador y menú izquierdo
 
@@ -88,11 +100,11 @@ Los botones nuevos son los originales de la web con otro estilo.
 | Archivo | Qué hace |
 |---|---|
 | `manifest.json` | MV3. Content script (`modern.css` + `content.js`) en todos los frames de telecompra. |
-| `modern.css` | Todo el tema, bajo `html.mz-on`. Capas en orden (las últimas mandan): v1, v2 "tienda nueva", portada, selector de fotos, v3 responsive, v4 buscador y menú. |
-| `content.js` | Clases `mz-on`/`mz-photos`, Alt+M, tamaños de los frames, alto del buscador, placeholders, fotos, selector manual y diálogo de la ficha de producto. |
+| `modern.css` | Todo el tema, bajo `html.mz-on`. Capas en orden (las últimas mandan): v1, v2 "tienda nueva", portada, selector de fotos, v3 responsive, v4 buscador y menú, ficha, modo oscuro (`html.mz-dark`, solo redefine variables y lo que no se puede con ellas). |
+| `content.js` | Clases `mz-on`/`mz-photos`/`mz-dark`, Alt+M, tamaños de los frames, alto del buscador, placeholders, fotos, selector manual y diálogo de la ficha de producto. |
 | `background.js` | Descarga y guarda el catálogo de fotos; responde a `photos`, `candidates`, `search`, `setManual`, `rebuild`. |
 | `matcher.js` | Emparejamiento de nombres de la web antigua con el catálogo. |
-| `popup.html` / `popup.js` | Panel de la extensión. |
+| `popup.html` / `popup.js` | Panel de la extensión (tema, fotos, apariencia). |
 | `tests/e2e.js` | Prueba automática con Playwright y páginas falsas de la web (~50 comprobaciones: buscador, menú, ficha, selector de fotos, responsive 640–1900, vista "Ver"). |
 
 Prueba automática:
@@ -101,6 +113,7 @@ Prueba automática:
 cd tests
 npm run setup      # una vez: instala Playwright y Chromium
 npm test           # sale con código ≠ 0 si algo falla; capturas en tests/out
+npm run test:dark  # lo mismo con el sistema en modo oscuro
 ```
 
 Pásala antes de cada cambio para detectar regresiones.
@@ -108,5 +121,5 @@ Pásala antes de cada cambio para detectar regresiones.
 Crear el zip para instalar (sin la carpeta `tests`), desde la carpeta del proyecto:
 
 ```sh
-zip -r mercadona-moderno-1.7.zip manifest.json *.js *.css *.html README.md
+zip -r mercadona-moderno-1.8.zip manifest.json *.js *.css *.html README.md
 ```

@@ -13,7 +13,22 @@ function showStatus(s) {
   el.textContent = `Catálogo: ${s.count} productos (actualizado ${d}).`;
 }
 
-chrome.storage.local.get({ enabled: true, photos: true, catalogStatus: null }, s => {
+// Popup follows the same appearance setting as the site
+const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+let scheme = 'auto';
+function paintScheme() {
+  document.documentElement.classList.toggle('dark', scheme === 'dark' || (scheme === 'auto' && darkQuery.matches));
+  const r = document.querySelector(`input[name=scheme][value=${scheme}]`);
+  if (r) r.checked = true;
+}
+darkQuery.addEventListener('change', paintScheme);
+paintScheme();
+document.querySelectorAll('input[name=scheme]').forEach(r =>
+  r.addEventListener('change', () => { scheme = r.value; paintScheme(); chrome.storage.local.set({ scheme }); }));
+
+chrome.storage.local.get({ enabled: true, photos: true, scheme: 'auto', catalogStatus: null }, s => {
+  scheme = s.scheme;
+  paintScheme();
   $('enabled').checked = s.enabled;
   $('photos').checked = s.photos;
   showStatus(s.catalogStatus);

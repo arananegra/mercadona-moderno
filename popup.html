@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <style>
-  :root { --g: #00843d; --gd: #006631; --soft: #e8f5ec; --mut: #66736c; --b: #e3e8e5; }
-  body { margin: 0; width: 260px; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #1d2521; }
+  :root { --g: #00843d; --gd: #006631; --soft: #e8f5ec; --mut: #66736c; --b: #e3e8e5; --bg: #fff; --fg: #1d2521; --off: #c7d0cb; --seg: #f0f3f1; color-scheme: light; }
+  :root.dark { --g: #1d9a55; --gd: #0e5c33; --soft: #18301f; --mut: #a4ada8; --b: #2f3632; --bg: #171b19; --fg: #e8ece9; --off: #47504b; --seg: #212624; color-scheme: dark; }
+  :root.dark button { color: #6fd49a; }
+  body { margin: 0; width: 260px; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--fg); background: var(--bg); }
   header { background: var(--gd); color: #fff; padding: 12px 14px; font-weight: 700; }
   header small { display: block; font-weight: 400; opacity: .8; font-size: 12px; }
   .row { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--b); }
   .row span small { display: block; color: var(--mut); font-size: 12px; }
   .sw { position: relative; width: 38px; height: 22px; flex: none; }
   .sw input { opacity: 0; width: 0; height: 0; }
-  .sw i { position: absolute; inset: 0; background: #c7d0cb; border-radius: 22px; transition: .15s; cursor: pointer; }
+  .sw i { position: absolute; inset: 0; background: var(--off); border-radius: 22px; transition: .15s; cursor: pointer; }
   .sw i::before { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .15s; }
   .sw input:checked + i { background: var(--g); }
   .sw input:checked + i::before { transform: translateX(16px); }
@@ -19,6 +21,13 @@
   button { margin-top: 6px; border: 0; background: var(--soft); color: var(--gd); font: inherit; font-weight: 600; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
   button:hover { background: var(--g); color: #fff; }
   button:disabled { opacity: .6; cursor: default; }
+  .seg { display: flex; background: var(--seg); border-radius: 999px; padding: 2px; margin-top: 6px; }
+  .seg label { position: relative; flex: 1; text-align: center; font-size: 12px; padding: 4px 0; border-radius: 999px; cursor: pointer; color: var(--mut); }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg input:checked + span { color: #fff; }
+  .seg label:has(input:checked) { background: var(--g); }
+  .seg label:has(input:focus-visible) { outline: 2px solid var(--g); outline-offset: 1px; }
+  .col { display: block; padding: 12px 14px; border-bottom: 1px solid var(--b); }
 </style>
 </head>
 <body>
@@ -27,6 +36,13 @@
     <span class="sw"><input type="checkbox" id="enabled"><i></i></span></label>
   <label class="row"><span>Fotos de productos<small>Del catálogo de tienda.mercadona.es</small></span>
     <span class="sw"><input type="checkbox" id="photos"><i></i></span></label>
+  <div class="col" role="radiogroup" aria-label="Apariencia">Apariencia
+    <div class="seg">
+      <label><input type="radio" name="scheme" value="auto"><span>Automático</span></label>
+      <label><input type="radio" name="scheme" value="light"><span>Claro</span></label>
+      <label><input type="radio" name="scheme" value="dark"><span>Oscuro</span></label>
+    </div>
+  </div>
   <footer>
     <div id="status">…</div>
     <button id="rebuild">Actualizar catálogo de fotos</button>

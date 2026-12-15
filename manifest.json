@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Mercadona Moderno",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Tema moderno y responsive para telecompra.mercadona.es, con fotos de productos. Alt+M para activar/desactivar.",
   "permissions": ["storage", "unlimitedStorage"],
   "host_permissions": ["https://tienda.mercadona.es/api/*"],

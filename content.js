@@ -1,5 +1,5 @@
 // Mercadona Moderno: runs in every telecompra frame.
-//  - Adds/removes the "mz-on" (theme) and "mz-photos" (photos) classes on <html>.
+//  - Adds/removes the "mz-on" (theme), "mz-photos" (photos) and "mz-dark" (dark mode) classes on <html>.
 //  - In the top document, resizes the frames to fit the window.
 //  - In the left column, gives the search box more room and adds placeholders.
 //  - In product listings, the basket and the order view, adds a photo per product.
@@ -7,7 +7,8 @@
 (() => {
   const root = document.documentElement;
   const isTop = window === window.top;
-  const state = { enabled: true, photos: true };
+  const state = { enabled: true, photos: true, scheme: 'auto' }; // scheme: 'auto' | 'light' | 'dark'
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
   // ---------- Frame sizes (responsive) ----------
   const originals = new Map();
@@ -433,8 +434,13 @@
   }
 
   // ---------- State ----------
+  function isDark() {
+    return state.scheme === 'dark' || (state.scheme !== 'light' && darkQuery.matches);
+  }
+
   function apply() {
     root.classList.toggle('mz-on', state.enabled);
+    root.classList.toggle('mz-dark', state.enabled && isDark());
     root.classList.toggle('mz-photos', state.enabled && state.photos);
     applyLayout();
     applySearchLayout();
@@ -444,7 +450,10 @@
     if (state.enabled && state.photos) { addPhotos(); addSheetPhoto(); }
   }
 
-  root.classList.add('mz-on', 'mz-photos'); // avoids a flash before the state is read
+  // Avoids a flash before the state is read
+  root.classList.add('mz-on', 'mz-photos');
+  root.classList.toggle('mz-dark', isDark());
+  darkQuery.addEventListener('change', () => { if (state.scheme === 'auto') apply(); });
 
   // New-store typeface (Open Sans). Falls back to the system font if it fails to load.
   function addFont() {
@@ -456,7 +465,7 @@
     document.head.appendChild(l);
   }
   document.addEventListener('DOMContentLoaded', addFont);
-  chrome.storage.local.get({ enabled: true, photos: true }, s => {
+  chrome.storage.local.get({ enabled: true, photos: true, scheme: 'auto' }, s => {
     Object.assign(state, s);
     apply();
   });
@@ -464,7 +473,8 @@
     if (area !== 'local') return;
     if ('enabled' in c) state.enabled = c.enabled.newValue;
     if ('photos' in c) state.photos = c.photos.newValue;
-    if ('enabled' in c || 'photos' in c) apply();
+    if ('scheme' in c) state.scheme = c.scheme.newValue || 'auto';
+    if ('enabled' in c || 'photos' in c || 'scheme' in c) apply();
   });
 
   document.addEventListener('DOMContentLoaded', () => {

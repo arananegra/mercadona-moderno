@@ -6,6 +6,9 @@ const { chromium } = require('playwright');
 const path = require('path');
 const EXT = process.env.EXT || path.join(__dirname, '..');
 const OUT = process.env.OUT || path.join(__dirname, 'out');
+const SCHEME = process.env.SCHEME === 'dark' ? 'dark' : 'light'; // emulated system colour scheme
+const ON = SCHEME === 'dark' ? 'mz-on mz-photos mz-dark' : 'mz-on mz-photos';
+const sameClasses = (a, b) => a.split(' ').sort().join(' ') === b.split(' ').sort().join(' ');
 require('fs').mkdirSync(OUT, { recursive: true });
 const top = `<html><head><title>Mercadona</title></head>
 <frameset rows="34,*"><frame name="linea" src="linea.php">
@@ -63,6 +66,35 @@ const cat1 = { categories: [{ products: [
 		]}]};
 
 // Left column (search box + section menu): fits its frame, original controls still usable
+// Text whose colour is too close to the background behind it (WCAG ratio < 3).
+// Runs inside a frame; returns a list of offending elements.
+function lowContrast() {
+	const parse = c => { const m = c.match(/[\d.]+/g); return m ? { r: +m[0], g: +m[1], b: +m[2], a: m[3] === undefined ? 1 : +m[3] } : null; };
+	const lum = ({ r, g, b }) => { const f = v => (v /= 255) <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+	const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+	const canvas = getComputedStyle(document.documentElement).colorScheme.includes('dark') ? { r: 18, g: 18, b: 18 } : { r: 255, g: 255, b: 255 };
+	const bgOf = e => {
+		for (let a = e; a && a.nodeType === 1; a = a.parentElement) {
+			const cs = getComputedStyle(a), c = parse(cs.backgroundColor);
+			if (c && c.a > .5) return c;
+			if (cs.backgroundImage !== 'none' && !cs.backgroundImage.startsWith('linear')) return null; // picture behind: can't tell
+		}
+		return canvas;
+	};
+	const out = [], seen = new Set();
+	const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+	for (let n; (n = w.nextNode());) {
+		const e = n.parentElement;
+		if (!n.textContent.trim() || !e || seen.has(e) || /SCRIPT|STYLE|OPTION/.test(e.tagName)) continue;
+		seen.add(e);
+		const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+		if (!r.width || !r.height || cs.visibility === 'hidden' || parseFloat(cs.fontSize) < 2) continue;
+		const fg = parse(cs.color), bg = bgOf(e);
+		if (fg && bg && ratio(fg, bg) < 3) out.push(`${e.tagName}.${e.className} "${n.textContent.trim().slice(0, 25)}" ${cs.color} on rgb(${bg.r},${bg.g},${bg.b})`);
+	}
+	return out;
+}
+
 async function leftColumn(page) {
 	const toc = page.frame({ name: 'toc' }), busc = page.frame({ name: 'topbusc' }), menuF = page.frame({ name: 'menu' });
 	const tocRows = await toc.evaluate(() => document.querySelector('frameset').getAttribute('rows'));
@@ -94,10 +126,11 @@ async function leftColumn(page) {
 (async () => {
 	require('fs').rmSync(path.join(OUT, 'profile'), { recursive: true, force: true });
 	const ctx = await chromium.launchPersistentContext(path.join(OUT, 'profile'), {
-		headless: false, args: ['--headless=new', `--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`]
+		headless: false, colorScheme: SCHEME, args: ['--headless=new', `--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`]
 	});
 	const route = async (r) => {
 		const u = r.request().url();
+		if (u.startsWith('chrome-extension://')) return r.continue(); // the extension's own pages (popup)
 		const body = u.includes('principal') ? top : u.includes('detall_producte') ? sheet : u.includes('topbuscador') ? topbusc : u.includes('piebuscador') ? piebusc : u.includes('buscador.php') ? buscador : u.includes('menu.php') ? menu : u.includes('PedidoImprimir') ? ver : u.includes('guia') ? guia : u.includes('cesta') ? cesta : u.includes('tienda.mercadona.es/api/categories/1/') ? JSON.stringify(cat1) : u.includes('tienda.mercadona.es/api/categories/') ? JSON.stringify(cats) : u.includes('imgix') ? null : linea;
 		if (body === null) return r.fulfill({ status: 200, contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64') });
 		r.fulfill({ status: 200, contentType: u.includes('/api/') ? 'application/json' : 'text/html; charset=utf-8', body });
@@ -187,12 +220,47 @@ async function leftColumn(page) {
 	}
 	const p2 = await ctx.newPage(); await p2.setViewportSize({ width: 400, height: 700 }); await p2.goto('https://www.telecompra.mercadona.es/ns/PedidoImprimirns.php'); await p2.waitForTimeout(1500); r.ver400 = await p2.evaluate(() => ({ W: document.documentElement.clientWidth, scrollX: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 })); await p2.screenshot({ path: path.join(OUT, 'ver400.png') });
 	r.verThumbs = await p2.evaluate(() => [...document.querySelectorAll('.mz-thumb')].map(t => t.className + ' ' + (t.querySelector('img')?.src.split('?')[0] || '-')));
+	// --- Appearance setting (popup): Oscuro / Claro / Automático, whatever the system scheme ---
+	{
+		const setScheme = async v => { await sw.evaluate(v => chrome.storage.local.set({ scheme: v }), v); await page.waitForTimeout(500); };
+		const frames = () => [page, ...['topbusc', 'menu', 'mainFrame', 'rightFrame'].map(n => page.frame({ name: n }))];
+		const classes = async () => Promise.all(frames().map(f => f.evaluate(() => document.documentElement.classList.contains('mz-dark'))));
+		await page.setViewportSize({ width: 1300, height: 800 }); await page.waitForTimeout(400);
+		await setScheme('dark');
+		r.dark = { classes: await classes(), lowContrast: {} };
+		for (const n of ['topbusc', 'menu', 'mainFrame', 'rightFrame']) r.dark.lowContrast[n] = await page.frame({ name: n }).evaluate(lowContrast);
+		r.dark.lowContrast.ver = await p2.evaluate(lowContrast);
+		const m = page.frame({ name: 'mainFrame' });
+		r.dark.mainBg = await m.evaluate(() => getComputedStyle(document.body).backgroundColor);
+		r.dark.photoTile = await m.evaluate(() => getComputedStyle(document.querySelector('.mz-thumb:not(.mz-thumb-empty)')).backgroundColor);
+		await page.screenshot({ path: path.join(OUT, 'dark.png') });
+		await m.click('.mz-thumb-empty'); await page.waitForTimeout(600);
+		r.dark.pickerBg = await m.evaluate(() => getComputedStyle(document.querySelector('.mz-picker')).backgroundColor);
+		r.dark.lowContrast.picker = (await m.evaluate(lowContrast)).filter(t => /picker/.test(t));
+		await page.screenshot({ path: path.join(OUT, 'dark-picker.png') });
+		await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+		await setScheme('light');
+		r.light = { classes: await classes(), lowContrast: {} };
+		for (const n of ['topbusc', 'menu', 'mainFrame', 'rightFrame']) r.light.lowContrast[n] = await page.frame({ name: n }).evaluate(lowContrast);
+		await setScheme('auto');
+		r.auto = { classes: await classes() };
+		// Popup
+		const pop = await ctx.newPage();
+		await pop.goto(`chrome-extension://${new URL(sw.url()).host}/popup.html`); await pop.waitForTimeout(400);
+		r.popup = { auto: await pop.evaluate(() => document.documentElement.className) };
+		await pop.click('label:has(input[value=dark])'); await pop.waitForTimeout(300);
+		r.popup.dark = await pop.evaluate(() => document.documentElement.className);
+		r.popup.stored = await sw.evaluate(async () => (await chrome.storage.local.get('scheme')).scheme);
+		r.popup.siteDark = await page.evaluate(() => document.documentElement.classList.contains('mz-dark'));
+		await pop.screenshot({ path: path.join(OUT, 'popup-dark.png') });
+		await pop.click('label:has(input[value=auto])'); await pop.close();
+	}
 	require('fs').writeFileSync(path.join(OUT, 'results.json'), JSON.stringify(r, null, 1));
 
 	// ---------- Assertions: every check must pass (exit code 1 otherwise) ----------
 	const checks = [];
 	const check = (name, ok, got) => checks.push({ name, ok: !!ok, got });
-	check('theme classes on top document', r.topOn === 'mz-on mz-photos', r.topOn);
+	check('theme classes on top document', sameClasses(r.topOn, ON), r.topOn);
 	check('listing: photo matched for the baguette', r.thumbs[0] && r.thumbs[0].includes('baguette.jpg'), r.thumbs[0]);
 	check('listing: unmatched products show "no photo"', r.thumbs.slice(1).every(t => t.startsWith('mz-thumb mz-thumb-empty')), r.thumbs.length);
 	check('listing: weight note moved to its own line', r.note.length === 1, r.note);
@@ -207,7 +275,7 @@ async function leftColumn(page) {
 	check('sheet: Escape closes the dialog', r.sheet.closedByEsc, r.sheet.closedByEsc);
 	check('Alt+M restores original frames', r.afterToggle.cols === '34,* | 175,* | 34,* | *,180 | 60,*,55' && r.afterToggle.tocRows === '132,*,20', r.afterToggle);
 	check('Alt+M removes classes and placeholders', r.afterToggle.top === '' && r.afterToggle.main === '' && r.afterToggle.placeholder === '' && r.afterToggle.thumbVisible === 'none', r.afterToggle);
-	check('Alt+M again re-enables the theme', r.afterToggle2 === 'mz-on mz-photos', r.afterToggle2);
+	check('Alt+M again re-enables the theme', sameClasses(r.afterToggle2, ON), r.afterToggle2);
 	check('photo picker opens', r.picker.open, r.picker);
 	check('photo picker search finds catalogue items', r.pickerSearch.length >= 1, r.pickerSearch);
 	check('photo picker choice applied and stored', !r.afterPick.open && r.afterPick.imgs.includes('cafe.jpg') && r.manualStored && Object.keys(r.manualStored).length >= 1, r.afterPick);
@@ -223,6 +291,16 @@ async function leftColumn(page) {
 	}
 	check('"Ver" order view at 400px: no horizontal scroll', !r.ver400.scrollX, r.ver400);
 	check('"Ver" order view: photos', r.verThumbs.some(t => t.includes('cola.jpg')), r.verThumbs);
+	const dark = SCHEME === 'dark';
+	check('appearance "Oscuro": dark mode in every frame', r.dark.classes.every(Boolean), r.dark.classes);
+	check('dark: listing background is dark', /^rgb\((\d+), (\d+), (\d+)\)$/.test(r.dark.mainBg) && r.dark.mainBg.match(/\d+/g).every(v => +v < 60), r.dark.mainBg);
+	check('dark: product photos on a light tile', r.dark.photoTile.match(/\d+/g).slice(0, 3).every(v => +v > 200), r.dark.photoTile);
+	check('dark: photo picker is dark', r.dark.pickerBg.match(/\d+/g).slice(0, 3).every(v => +v < 60), r.dark.pickerBg);
+	check('dark: no low-contrast text (search, menu, listing, basket, Ver, picker)', Object.values(r.dark.lowContrast).every(a => !a.length), r.dark.lowContrast);
+	check('appearance "Claro": no dark mode even if the system is dark', r.light.classes.every(c => !c), r.light.classes);
+	check('light: no low-contrast text', Object.values(r.light.lowContrast).every(a => !a.length), r.light.lowContrast);
+	check(`appearance "Automático" follows the system (${SCHEME})`, r.auto.classes.every(c => c === dark), r.auto.classes);
+	check('popup follows the system and switches to Oscuro', r.popup.auto === (dark ? 'dark' : '') && r.popup.dark === 'dark' && r.popup.stored === 'dark' && r.popup.siteDark, r.popup);
 
 	const failed = checks.filter(c => !c.ok);
 	for (const c of checks) console.log(`${c.ok ? 'PASS' : 'FAIL'}  ${c.name}${c.ok ? '' : '  -> ' + JSON.stringify(c.got)}`);
