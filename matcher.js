@@ -1,12 +1,12 @@
-// Empareja un producto de telecompra con el catálogo público de tienda.mercadona.es.
+// Matches a telecompra product against the public tienda.mercadona.es catalog.
 //
-// Niveles (de más a menos seguro):
-//   1. Nombre parecido + mismo precio por unidad
-//   2. Nombre parecido + mismo precio por kilo/litro o mismo tamaño
-//   3. Nombre casi idéntico y sin otro candidato cercano (fruta, verdura, carne a granel:
-//      el precio cambia según la zona, pero el nombre no)
-// Si nada encaja, devuelve null: mejor sin foto que con una equivocada.
-// mzCandidates() da los más parecidos para que el usuario elija a mano.
+// Levels (most to least confident):
+//   1. Similar name + same unit price
+//   2. Similar name + same price per kilo/litre or same size
+//   3. Near-identical name and no close rival (fruit, veg, loose meat:
+//      price varies by region, but the name doesn't)
+// If nothing fits, returns null: no photo beats a wrong one.
+// mzCandidates() returns the closest ones so the user can pick manually.
 
 (function (g) {
   const STOP = new Set((
@@ -16,7 +16,7 @@
     'venta granel importe segun'
   ).split(' '));
 
-  // Palabras que convierten un producto en otro distinto (café ≠ café descafeinado)
+  // Words that turn a product into a different one (café ≠ café descafeinado)
   const MODS = new Set(['desca', 'integ', 'desna', 'semid', 'enter', 'light', 'zero', 'ecolo',
     'pican', 'lacto', 'glute', 'semic', 'ahuma', 'bio']);
 
@@ -26,7 +26,7 @@
   const stem = w => (w.length > 4 ? w.slice(0, 5) : w);   // congelado ≈ congelada, limon ≈ limones
   const toks = s => norm(s).split(' ').filter(w => w && !STOP.has(w) && !/^\d+$/.test(w)).map(stem);
 
-  // Número de un texto de precio. "1 Kg: 5,60 Euros" -> 5.60 (lo que va tras los dos puntos)
+  // Number from a price string. "1 Kg: 5,60 Euros" -> 5.60 (whatever follows the colon)
   const num = s => {
     let t = String(s || '');
     if (t.includes(':')) t = t.slice(t.lastIndexOf(':') + 1);
@@ -34,7 +34,7 @@
     return m ? parseFloat(m[1].replace(',', '.')) : null;
   };
 
-  // Último tamaño que aparezca ("2 U - 250 G" -> 250), en g o ml
+  // Last size found ("2 U - 250 G" -> 250), in g or ml
   function sizeOf(txt) {
     const t = norm(txt);
     let m, best = null;
@@ -55,7 +55,7 @@
     return index;
   }
 
-  // Separa "DESCRIPCION (A, B), MARCA, FORMATO" sin romper por las comas de los paréntesis
+  // Splits "DESCRIPTION (A, B), BRAND, FORMAT" without breaking on commas inside parentheses
   function parse(name) {
     const flat = String(name || '').replace(/\(([^)]*)\)/g, (_, x) => '(' + x.replace(/,/g, ' ') + ')');
     const parts = flat.split(',');
@@ -80,7 +80,7 @@
       if (!hit) continue;
       let clash = false;
       for (const m of MODS) if (want.has(m) !== p._t.has(m)) { clash = true; break; }
-      // cover: qué parte del nombre (corto) de la tienda aparece en el nuestro
+      // cover: fraction of the store's (short) name that appears in ours
       let pHit = 0;
       for (const t of p._t) if (want.has(t)) pHit++;
       const cover = pHit / p._t.size;
@@ -101,21 +101,21 @@
     if (!all.length) return null;
     const best = all[0], second = all[1];
     const ok =
-      (best.text >= 0.5 && best.ev >= 0.4) ||                 // nombre + precio (o kilo + tamaño)
-      (best.text >= 0.7 && best.ev >= 0.3) ||                 // nombre + precio por kilo
-      (best.text >= 0.8 && best.ev >= 0.2) ||                 // nombre muy parecido + tamaño
-      (best.text >= 1.0 && (!second || best.score - second.score >= 0.25)) || // nombre casi idéntico y sin rival
-      (best.cover >= 0.99 && best.p._t.size >= 2 && best.ev >= 0.4);  // todo el nombre de la tienda está en el nuestro + precio
+      (best.text >= 0.5 && best.ev >= 0.4) ||                 // name + price (or kilo + size)
+      (best.text >= 0.7 && best.ev >= 0.3) ||                 // name + price per kilo
+      (best.text >= 0.8 && best.ev >= 0.2) ||                 // very similar name + size
+      (best.text >= 1.0 && (!second || best.score - second.score >= 0.25)) || // near-identical name, no rival
+      (best.cover >= 0.99 && best.p._t.size >= 2 && best.ev >= 0.4);  // whole store name is in ours + price
     return ok ? { t: best.p.t, n: best.p.n, score: best.score } : null;
   }
 
-  // Para el selector manual: los N más parecidos (aunque no lleguen al umbral)
+  // For the manual picker: the N closest (even below the threshold)
   function candidates(index, name, price, perKilo, n = 8) {
     return scoreAll(index, name, price, perKilo).slice(0, n)
       .map(c => ({ t: c.p.t, n: c.p.n, u: c.p.u, b: c.p.b }));
   }
 
-  // Búsqueda libre por texto (para el buscador del selector)
+  // Free-text search (for the picker's search box)
   function search(index, q, n = 12) {
     prep(index);
     const want = toks(q);

@@ -1,15 +1,15 @@
-// Service worker: badge, catálogo de fotos (tienda.mercadona.es), emparejamiento y fotos elegidas a mano.
+// Service worker: badge, photo catalog (tienda.mercadona.es), matching and manually chosen photos.
 importScripts('matcher.js');
 
 const API = 'https://tienda.mercadona.es/api';
-// El catálogo cambia según el almacén: se combinan varios para encontrar más productos.
-// Primero Sevilla (el más cercano a Andalucía) para tener fotos cuanto antes.
+// The catalog varies by warehouse: several are combined to find more products.
+// Sevilla first (closest to Andalucía) to get photos as soon as possible.
 const WAREHOUSES = ['svq1', 'mad1', 'bcn1', 'vlc1', 'alc1'];
 const WEEK = 7 * 24 * 3600 * 1000;
-const MATCHER_VERSION = 3;          // al cambiar el emparejador se recalculan las fotos guardadas
+const MATCHER_VERSION = 3;          // bumping this recomputes cached photos
 
-let index = null;          // catálogo en memoria
-let building = null;       // promesa de construcción en curso
+let index = null;          // in-memory catalog
+let building = null;       // in-progress build promise
 
 // ---------- Badge ----------
 async function refreshBadge() {
@@ -29,7 +29,7 @@ chrome.runtime.onInstalled.addListener(async () => {
 });
 chrome.runtime.onStartup.addListener(refreshBadge);
 
-// ---------- Catálogo ----------
+// ---------- Catalog ----------
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function getJSON(url) {
@@ -37,7 +37,7 @@ async function getJSON(url) {
     try {
       const r = await fetch(url);
       if (r.ok) return r.json();
-    } catch (e) { /* reintento */ }
+    } catch (e) { /* retry */ }
     await sleep(800 * (i + 1));
   }
   throw new Error('No se pudo leer ' + url);
@@ -57,10 +57,10 @@ async function buildIndex() {
     index = list;
     await chrome.storage.local.set({
       catalog: list,
-      catalogAt: final ? Date.now() : 0,           // 0 = incompleto, se reintenta en la próxima visita
+      catalogAt: final ? Date.now() : 0,           // 0 = incomplete, retried on next visit
       catalogStatus: final ? { state: 'ready', count: list.length, failed, at: Date.now() }
                            : { state: 'building', done, total, count: list.length },
-      photoCache: {}                               // con más catálogo pueden salir más fotos
+      photoCache: {}                               // a bigger catalog may yield more photos
     });
   };
 
@@ -83,11 +83,11 @@ async function buildIndex() {
         } catch (e) { failed++; }
         done++;
         if (done % 15 === 0) status();
-        await sleep(60); // amable con su servidor
+        await sleep(60); // be gentle with their server
       }
     }
     await Promise.all([worker(), worker()]);
-    // Tras el primer almacén ya hay catálogo usable; los demás lo amplían.
+    // After the first warehouse the catalog is usable; the rest extend it.
     await save(wh === WAREHOUSES[WAREHOUSES.length - 1]);
   }
   return index;
@@ -101,7 +101,7 @@ async function getIndex(force) {
     if (catalog && catalog.length) {
       index = catalog;
       if (Date.now() - (catalogAt || 0) < WEEK) return index;
-      // Caducado o incompleto: se usa el que hay y se renueva en segundo plano.
+      // Stale or incomplete: use what we have and refresh in the background.
       building = buildIndex().finally(() => { building = null; });
       return index;
     }
@@ -110,10 +110,10 @@ async function getIndex(force) {
   return building;
 }
 
-// Clave estable para las fotos elegidas a mano (sin espacios raros ni notas)
+// Stable key for manually chosen photos (normalized whitespace, uppercase)
 const keyOf = name => String(name || '').replace(/\s+/g, ' ').trim().toUpperCase();
 
-// ---------- Mensajes ----------
+// ---------- Messages ----------
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   (async () => {
     if (msg.type === 'photos') {
@@ -145,8 +145,8 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     }
     if (msg.type === 'setManual') {
       const { manualPhotos = {} } = await chrome.storage.local.get('manualPhotos');
-      if (msg.url === undefined) delete manualPhotos[keyOf(msg.name)];   // volver a automático
-      else manualPhotos[keyOf(msg.name)] = msg.url;                      // url o '' (= sin foto)
+      if (msg.url === undefined) delete manualPhotos[keyOf(msg.name)];   // revert to automatic
+      else manualPhotos[keyOf(msg.name)] = msg.url;                      // url or '' (= no photo)
       await chrome.storage.local.set({ manualPhotos });
       return { ok: true };
     }
@@ -155,5 +155,5 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       return { ok: true };
     }
   })().then(reply, e => reply({ error: String(e) }));
-  return true; // respuesta asíncrona
+  return true; // async response
 });
