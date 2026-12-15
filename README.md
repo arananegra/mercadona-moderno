@@ -1,4 +1,6 @@
-# Mercadona Moderno
+# Telecompra Moderna
+
+Tema no oficial para la compra online de Mercadona (antes "Mercadona Moderno").
 
 Extensión de Chrome (Manifest V3) que rediseña la web antigua de compra online de Mercadona
 (`https://www.telecompra.mercadona.es/ns/principal.php`) para que se parezca a la tienda nueva
@@ -28,49 +30,6 @@ Los botones nuevos son los originales de la web con otro estilo.
 - **Apariencia** (en el icono): *Automático* sigue el modo claro/oscuro del sistema;
   *Claro* y *Oscuro* lo fijan.
 
-## Novedades
-
-### 1.8 — Modo oscuro
-
-- Modo oscuro automático según el sistema (o fijo con *Apariencia* en el icono).
-- Todos los colores del tema pasan a variables; el modo claro se ve igual que en la 1.7.
-- Las fotos de productos van sobre un fondo claro para que no queden "recortadas" en blanco.
-- Logotipos antiguos de la web sobre una pastilla blanca.
-- Selector de fotos, ficha, calendario de tramos, Mapa web, Cookies, Accesibilidad y el
-  propio panel de la extensión también en oscuro.
-- La prueba automática comprueba el contraste del texto en claro y en oscuro.
-
-### 1.7 — Buscador y menú izquierdo
-
-- Buscador grande tipo píldora, como en la tienda nueva: lupa a la izquierda, texto
-  "Buscar productos" (o "Buscar" si la columna es estrecha) y botón verde dentro del campo.
-  El botón es el original de la web, así que buscar funciona igual (botón o Intro).
-- "Marca" pasa a ser un filtro secundario, más pequeño, debajo.
-- El frame del buscador es más alto (182 px; 152 px en ventanas bajas) y desaparece el pie
-  decorativo de la columna.
-- Menú de secciones con más aire, flecha en las secciones que se despliegan (gira al abrir),
-  sección abierta en negrita y la sección que estás viendo marcada en verde.
-- Columna izquierda algo más ancha en pantallas grandes (200 px hasta 1600 px, 230 px por encima).
-- Probado de 640 a 1900 px de ancho.
-- **Ficha de producto en un diálogo** encima del listado (en vez de ventana nueva), con la foto
-  del producto. Se cierra con ×, Esc o pulsando fuera; "Abrir en ventana" la abre como antes.
-  Ctrl/Cmd+clic o clic central siguen abriendo pestaña nueva.
-- Ficha en ventana aparte: también con foto.
-- Revisadas las demás secciones: formulario "Modificar Datos" con estilo nuevo y sin scroll
-  horizontal; calendario de "Tramos de entrega" rediseñado; Mis listas, Guía de compra,
-  Accesibilidad, Cookies, Mapa web y Últimas actualizaciones sin desbordes en ventanas estrechas.
-- Prueba automática de regresiones (`tests/`).
-
-### 1.6 — Pantallas pequeñas y grandes
-
-- Paginación siempre visible al pie del listado, sin solaparse con los productos.
-- Sin barras de scroll horizontales en ningún panel.
-- Barra superior: si no cabe, se ocultan "Dónde estamos/Seguridad/Condiciones" para que
-  "Modificar Pedido" se vea siempre.
-- Cuadrícula de 6 columnas en pantallas grandes a 2 en las pequeñas; cabecera compacta.
-- Lista de pedidos en tarjetas en paneles estrechos.
-- Vista "Ver" y ficha de producto adaptadas a pantallas estrechas.
-
 ## Qué cambia
 
 - Aspecto inspirado en tienda.mercadona.es: fondo blanco, Open Sans, productos en cuadrícula
@@ -80,6 +39,9 @@ Los botones nuevos son los originales de la web con otro estilo.
 - Responsive: los paneles se adaptan al ancho de la ventana. Se ocultan el banner inferior
   y el carrusel "Recomendamos".
 - Cesta con el nombre completo del producto (la web lo corta con "...").
+- Buscador grande tipo píldora y menú de secciones con flecha y sección activa marcada.
+- Ficha de producto en un diálogo encima del listado, con foto.
+- Modo oscuro automático (o fijo desde *Apariencia*).
 
 ## Fotos
 
@@ -105,6 +67,9 @@ Los botones nuevos son los originales de la web con otro estilo.
 | `background.js` | Descarga y guarda el catálogo de fotos; responde a `photos`, `candidates`, `search`, `setManual`, `rebuild`. |
 | `matcher.js` | Emparejamiento de nombres de la web antigua con el catálogo. |
 | `popup.html` / `popup.js` | Panel de la extensión (tema, fotos, apariencia). |
+| `icons/` | Iconos de la extensión (dibujo en `store/icon.svg`). |
+| `store/` | Ficha de la Chrome Web Store (`LISTING.md`) y `build.js`, que genera iconos, capturas e imagen promocional. |
+| `docs/` | Web en GitHub Pages con la política de privacidad. |
 | `tests/e2e.js` | Prueba automática con Playwright y páginas falsas de la web (~50 comprobaciones: buscador, menú, ficha, selector de fotos, responsive 640–1900, vista "Ver"). |
 
 Prueba automática:
@@ -121,5 +86,5 @@ Pásala antes de cada cambio para detectar regresiones.
 Crear el zip para instalar (sin la carpeta `tests`), desde la carpeta del proyecto:
 
 ```sh
-zip -r mercadona-moderno-1.8.zip manifest.json *.js *.css *.html README.md
+zip -r telecompra-moderna-1.8.1.zip manifest.json *.js *.css *.html README.md icons
 ```

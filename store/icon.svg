@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1fb25f"/>
+      <stop offset="1" stop-color="#00843d"/>
+    </linearGradient>
+  </defs>
+  <!-- 96px artwork centred in 128px, as the Chrome Web Store asks -->
+  <rect x="16" y="16" width="96" height="96" rx="24" fill="url(#g)"/>
+  <!-- shopping cart -->
+  <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M33 41h9l8 32h33l7-23H46"/>
+  </g>
+  <circle cx="54" cy="86" r="5.5" fill="#fff"/>
+  <circle cx="79" cy="86" r="5.5" fill="#fff"/>
+  <!-- "new" sparkle -->
+  <path d="M86 26l3.2 7.8L97 37l-7.8 3.2L86 48l-3.2-7.8L75 37l7.8-3.2z" fill="#ffd34d"/>
+</svg>

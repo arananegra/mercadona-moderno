@@ -1,4 +1,4 @@
-// Mercadona Moderno: runs in every telecompra frame.
+// Telecompra Moderna: runs in every telecompra frame.
 //  - Adds/removes the "mz-on" (theme), "mz-photos" (photos) and "mz-dark" (dark mode) classes on <html>.
 //  - In the top document, resizes the frames to fit the window.
 //  - In the left column, gives the search box more room and adds placeholders.

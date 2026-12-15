@@ -1,7 +1,7 @@
 {
   "name": "mercadona-moderno-tests",
   "private": true,
-  "description": "End-to-end regression tests for the Mercadona Moderno extension (Playwright + fake pages).",
+  "description": "End-to-end regression tests for the Telecompra Moderna extension (Playwright + fake pages).",
   "scripts": {
     "setup": "npm install && npx playwright install chromium",
     "test": "node e2e.js",
